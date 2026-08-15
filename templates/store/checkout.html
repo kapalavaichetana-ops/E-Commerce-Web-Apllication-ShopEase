@@ -1,0 +1,135 @@
+{% extends 'store/base.html' %}
+
+{% block title %}Checkout - ShopEase{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="text-center mb-5" data-aos="fade-down">
+
+        <h1 class="fw-bold">
+            Checkout
+        </h1>
+
+        <p class="text-secondary">
+            Complete your order.
+        </p>
+
+    </div>
+
+
+    <div class="row g-4">
+
+        <!-- ADDRESS -->
+
+        <div class="col-lg-7">
+
+            <div class="card border-0 shadow-sm"
+                 data-aos="fade-right">
+
+                <div class="card-body p-4">
+
+                    <h4 class="fw-bold mb-4">
+                        <i class="bi bi-geo-alt"></i>
+                        Delivery Address
+                    </h4>
+
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+                        <div class="mb-4">
+
+                            <label class="form-label fw-semibold">
+                                Address
+                            </label>
+
+                            <textarea
+                                name="address"
+                                class="form-control"
+                                rows="5"
+                                placeholder="Enter your complete delivery address"
+                                required></textarea>
+
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-primary btn-lg w-100">
+
+                            <i class="bi bi-check-circle"></i>
+                            Place Order
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ORDER SUMMARY -->
+
+        <div class="col-lg-5">
+
+            <div class="card border-0 shadow-sm"
+                 data-aos="fade-left">
+
+                <div class="card-body p-4">
+
+                    <h4 class="fw-bold mb-4">
+                        Order Summary
+                    </h4>
+
+                    {% for item in cart_items %}
+
+                    <div class="d-flex justify-content-between mb-3">
+
+                        <div>
+
+                            <strong>
+                                {{ item.product.name }}
+                            </strong>
+
+                            <small class="d-block text-secondary">
+                                Quantity: {{ item.quantity }}
+                            </small>
+
+                        </div>
+
+                        <span>
+                            ₹{% widthratio item.product.price 1 item.quantity %}
+                        </span>
+
+                    </div>
+
+                    {% endfor %}
+
+                    <hr>
+
+                    <div class="d-flex justify-content-between">
+
+                        <strong class="fs-5">
+                            Total
+                        </strong>
+
+                        <strong class="fs-4 text-primary">
+                            ₹{{ total }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

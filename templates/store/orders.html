@@ -1,0 +1,167 @@
+{% extends 'store/base.html' %}
+
+{% block title %}My Orders - ShopEase{% endblock %}
+
+{% block content %}
+
+<section class="container py-5">
+
+    <div class="text-center mb-5" data-aos="fade-down">
+
+        <h1 class="fw-bold">
+            <i class="bi bi-box-seam"></i>
+            My Orders
+        </h1>
+
+        <p class="text-secondary">
+            View and track your orders.
+        </p>
+
+    </div>
+
+
+    {% if orders %}
+
+        <div class="row g-4">
+
+            {% for order in orders %}
+
+            <div class="col-12" data-aos="fade-up">
+
+                <div class="card shadow-sm border-0">
+
+                    <div class="card-body">
+
+                        <div class="row align-items-center">
+
+                            <div class="col-md-2">
+                                <small class="text-secondary">
+                                    Order ID
+                                </small>
+
+                                <h5 class="fw-bold">
+                                    #{{ order.id }}
+                                </h5>
+                            </div>
+
+
+                            <div class="col-md-3">
+                                <small class="text-secondary">
+                                    Date
+                                </small>
+
+                                <p class="mb-0">
+                                    {{ order.created_at|date:"d M Y, h:i A" }}
+                                </p>
+                            </div>
+
+
+                            <div class="col-md-2">
+                                <small class="text-secondary">
+                                    Total
+                                </small>
+
+                                <h5 class="text-primary">
+                                    ₹{{ order.total_amount }}
+                                </h5>
+                            </div>
+
+
+                            <div class="col-md-2">
+
+                                <small class="text-secondary">
+                                    Status
+                                </small>
+
+                                <div>
+
+                                    {% if order.status == 'Pending' %}
+
+                                        <span class="badge bg-warning text-dark">
+                                            {{ order.status }}
+                                        </span>
+
+                                    {% elif order.status == 'Shipped' %}
+
+                                        <span class="badge bg-info">
+                                            {{ order.status }}
+                                        </span>
+
+                                    {% elif order.status == 'Delivered' %}
+
+                                        <span class="badge bg-success">
+                                            {{ order.status }}
+                                        </span>
+
+                                    {% elif order.status == 'Cancelled' %}
+
+                                        <span class="badge bg-danger">
+                                            {{ order.status }}
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="badge bg-secondary">
+                                            {{ order.status }}
+                                        </span>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="col-md-3 text-md-end">
+
+                                <a href="{% url 'order_detail' order.id %}"
+                                   class="btn btn-outline-primary">
+
+                                    <i class="bi bi-eye"></i>
+                                    View Order
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="text-center py-5">
+
+            <i class="bi bi-box-seam display-1 text-secondary"></i>
+
+            <h4 class="mt-4">
+                You don't have any orders yet.
+            </h4>
+
+            <p class="text-secondary">
+                Start shopping and your orders will appear here.
+            </p>
+
+            <a href="{% url 'products' %}"
+               class="btn btn-primary">
+
+                <i class="bi bi-shop"></i>
+                Start Shopping
+
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

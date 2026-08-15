@@ -1,0 +1,358 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}
+Products - ShopEase
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+    /* =================================
+       PRODUCT PAGE
+    ================================= */
+
+    .product-card {
+        background: #ffffff;
+        border: 1px solid #dfe3e8 !important;
+        border-radius: 12px;
+        overflow: hidden;
+        height: 100%;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        transition: 0.3s ease;
+    }
+
+    .product-card:hover {
+        transform: translateY(-7px);
+        border-color: #0d6efd !important;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.13);
+    }
+
+
+    /* =================================
+       PRODUCT IMAGE
+    ================================= */
+
+    .product-card .product-image {
+        width: 100%;
+        height: 400px;
+
+        /* SHOW COMPLETE IMAGE */
+        object-fit: contain;
+        object-position: center;
+
+        display: block;
+
+        background-color: #ffffff;
+
+        /* Small space around image */
+        padding: 15px;
+
+        /* Border between image and details */
+        border-bottom: 1px solid #eeeeee;
+    }
+
+
+    /* =================================
+       PRODUCT DETAILS
+    ================================= */
+
+    .product-card .card-body {
+        padding: 20px;
+        background: #ffffff;
+    }
+
+    .product-card .card-title {
+        font-size: 20px;
+        font-weight: 600;
+        color: #172554;
+        margin-bottom: 10px;
+    }
+
+    .product-card .description {
+        color: #6b7280;
+        min-height: 45px;
+        margin-bottom: 12px;
+    }
+
+
+    /* =================================
+       PRICE
+    ================================= */
+
+    .product-price {
+        font-size: 21px;
+        font-weight: 700;
+        color: #0d6efd;
+        margin-bottom: 10px;
+    }
+
+
+    /* =================================
+       STOCK
+    ================================= */
+
+    .stock-badge {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 50px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+
+    /* =================================
+       ADD TO CART
+    ================================= */
+
+    .btn-cart {
+        width: 100%;
+        background: #0d6efd;
+        color: white;
+        padding: 10px;
+        border-radius: 8px;
+        border: none;
+        font-weight: 600;
+    }
+
+    .btn-cart:hover {
+        background: #084298;
+        color: white;
+    }
+
+
+    /* =================================
+       PRODUCT GRID
+    ================================= */
+
+    .row.g-4 > .col-md-6 {
+        display: flex;
+    }
+
+    .row.g-4 > .col-md-6 > .product-card {
+        width: 100%;
+    }
+
+
+    /* =================================
+       PAGE HEADING
+    ================================= */
+
+    .product-page-title {
+        color: #172554;
+    }
+
+
+    /* =================================
+       MOBILE
+    ================================= */
+
+    @media (max-width: 768px) {
+
+        .product-card .product-image {
+            height: 320px;
+        }
+
+    }
+
+</style>
+
+
+<div class="container py-5">
+
+
+    <!-- =========================
+         PAGE HEADING
+    ========================== -->
+
+    <div class="text-center mb-5">
+
+        <h1 class="fw-bold product-page-title">
+
+            <i class="bi bi-grid-fill text-primary me-2"></i>
+
+            Our Products
+
+        </h1>
+
+        <p class="text-muted">
+
+            Choose from our latest products
+
+        </p>
+
+    </div>
+
+
+    <!-- =========================
+         PRODUCTS
+    ========================== -->
+
+    <div class="row g-4">
+
+        {% for product in products %}
+
+        <div class="col-md-6 col-lg-4">
+
+            <div class="card product-card">
+
+
+                <!-- =========================
+                     PRODUCT IMAGE
+                ========================== -->
+
+                {% if product.image %}
+
+                    <img
+                        src="{{ product.image.url }}"
+                        class="product-image"
+                        alt="{{ product.name }}"
+                    >
+
+                {% else %}
+
+                    <img
+                        src="{% static 'images/no-image.jpg' %}"
+                        class="product-image"
+                        alt="No image available"
+                    >
+
+                {% endif %}
+
+
+                <!-- =========================
+                     PRODUCT DETAILS
+                ========================== -->
+
+                <div class="card-body d-flex flex-column">
+
+
+                    <h4 class="card-title fw-bold">
+
+                        {{ product.name }}
+
+                    </h4>
+
+
+                    <p class="description">
+
+                        {{ product.description }}
+
+                    </p>
+
+
+                    <!-- PRICE -->
+
+                    <h5 class="product-price">
+
+                        ₹{{ product.price }}
+
+                    </h5>
+
+
+                    <!-- =========================
+                         STOCK
+                    ========================== -->
+
+                    {% if product.stock > 0 %}
+
+                        <span class="badge bg-success mb-3 align-self-start stock-badge">
+
+                            <i class="bi bi-check-circle me-1"></i>
+
+                            {{ product.stock }} available
+
+                        </span>
+
+                    {% else %}
+
+                        <span class="badge bg-danger mb-3 align-self-start stock-badge">
+
+                            <i class="bi bi-x-circle me-1"></i>
+
+                            Out of Stock
+
+                        </span>
+
+                    {% endif %}
+
+
+                    <!-- =========================
+                         ADD TO CART
+                    ========================== -->
+
+                    {% if product.stock > 0 %}
+
+                        <a
+                            href="{% url 'add_to_cart' product.id %}"
+                            class="btn btn-cart mt-auto"
+                        >
+
+                            <i class="bi bi-cart-plus me-1"></i>
+
+                            Add to Cart
+
+                        </a>
+
+                    {% else %}
+
+                        <button
+                            class="btn btn-secondary btn-cart mt-auto"
+                            disabled
+                        >
+
+                            <i class="bi bi-x-circle me-1"></i>
+
+                            Out of Stock
+
+                        </button>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        {% empty %}
+
+
+        <!-- =========================
+             NO PRODUCTS
+        ========================== -->
+
+        <div class="col-12">
+
+            <div class="text-center py-5">
+
+                <i
+                    class="bi bi-box-seam text-muted"
+                    style="font-size:70px;"
+                ></i>
+
+                <h3 class="mt-3">
+
+                    No Products Available
+
+                </h3>
+
+                <p class="text-muted">
+
+                    Please check again later.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}
